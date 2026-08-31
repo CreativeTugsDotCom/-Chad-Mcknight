@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chad McKnight, LCSW — Psychotherapist | Colorado Springs, CO</title>
+    <meta name="description" content="Chad McKnight, LCSW provides individual psychotherapy and clinical social work in Colorado Springs, CO. A quiet, reflective space to think, understand, and move forward.">
+    <meta name="author" content="Chad McKnight, LCSW">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Chad McKnight, LCSW — The Space to Think">
+    <meta property="og:description" content="Psychotherapy in Colorado Springs. Modern, quiet, editorial care.">
+    <meta property="og:type" content="website">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        limestone: '#F7F5F0',
+                        charcoal: '#1C1D1B',
+                        pine: '#2D3B32',
+                        sandstone: '#9E7B66',
+                        warmgray: '#EAE7E1',
+                        bordercolor: '#D8D4CC',
+                        darkaccent: '#121312'
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Architectural & Visual Enhancements */
+        ::selection {
+            background-color: #2D3B32;
+            color: #F7F5F0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F5F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2D3B32;
+        }
+
+        /* Fine Border Grids */
+        .grid-line-r {
+            border-right: 1px solid rgba(28, 29, 27, 0.12);
+        }
+        .grid-line-b {
+            border-bottom: 1px solid rgba(28, 29, 27, 0.12);
+        }
+        .grid-line-t {
+            border-top: 1px solid rgba(28, 29, 27, 0.12);
+        }
+
+        /* Vertical Reading Marker Line */
+        .reading-line-track {
+            position: fixed;
+            right: 2.5rem;
+            top: 20%;
+            height: 60%;
+            width: 1px;
+            background: rgba(28, 29, 27, 0.15);
+            z-index: 40;
+        }
+        .reading-line-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #2D3B32;
+            height: 0%;
+            transition: height 0.1s ease-out;
+        }
+
+        /* Smooth reveal transitions */
+        .editorial-img {
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+        }
+        .editorial-img-container:hover .editorial-img {
+            transform: scale(1.03);
+        }
+
+        /* Accordion transition styling */
+        .tab-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+            opacity: 0;
+        }
+        .tab-content.active {
+            max-height: 300px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-limestone text-charcoal font-sans antialiased selection:bg-pine selection:text-limestone relative">
+
+    <!-- VERTICAL SIGNATURE PROGRESS LINE (Desktop) -->
+    <div class="reading-line-track hidden lg:block">
+        <div id="progressLine" class="reading-line-progress"></div>
+        <div id="sectionIndicator" class="absolute -left-12 top-0 text-[10px] tracking-widest font-mono text-charcoal/50 uppercase origin-top-left -rotate-90 translate-y-12">
+            01 / EXPLORE
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+    <header id="mainNav" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-charcoal/10 bg-limestone/95 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+            
+            <!-- Prominent Logo in Top-Left Corner -->
+            <a href="#hero" class="flex items-center space-x-4 group focus:outline-none" aria-label="Chad McKnight, LCSW Home">
+                <div class="relative flex items-center">
+                    <img src="https://raw.githubusercontent.com/CreativeTugsDotCom/k/refs/heads/main/image.png" 
+                         alt="Chad McKnight, LCSW Official Practice Logo" 
+                         class="h-10 sm:h-12 w-auto max-h-12 object-contain filter contrast-[1.03] transition-opacity duration-300 group-hover:opacity-85">
+                </div>
+                <div class="hidden sm:flex flex-col border-l border-charcoal/15 pl-4 py-0.5">
+                    <span class="font-serif text-base tracking-tight font-medium text-charcoal group-hover:text-sandstone transition-colors leading-tight">CHAD MCKNIGHT</span>
+                    <span class="text-[9px] uppercase tracking-[0.2em] text-charcoal/60 font-sans mt-0.5">LCSW &bull; Psychotherapist</span>
+                </div>
+            </a>
+
+            <!-- Desktop Links (Right Side) -->
+            <nav class="hidden md:flex items-center space-x-8 lg:space-x-10 text-xs font-medium tracking-widest uppercase text-charcoal/80">
+                <a href="#space" class="hover:text-pine transition-colors">Environment</a>
+                <a href="#person" class="hover:text-pine transition-colors">About</a>
+                <a href="#process" class="hover:text-pine transition-colors">Approach</a>
+                <a href="#support" class="hover:text-pine transition-colors">Support</a>
+                <a href="#contact" class="hover:text-pine transition-colors">Contact</a>
+            </nav>
+
+            <!-- Primary CTA (Right Side) -->
+            <div class="hidden sm:flex items-center">
+                <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 text-xs tracking-widest uppercase text-limestone bg-pine hover:bg-charcoal transition-colors border border-pine font-medium shadow-sm">
+                    Start a Conversation
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menuBtn" aria-label="Toggle Navigation Menu" class="md:hidden text-charcoal focus:outline-none p-2">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-limestone border-b border-charcoal/10 px-6 py-6 transition-all">
+            <div class="flex flex-col space-y-4 text-sm font-medium tracking-widest uppercase">
+                <a href="#space" class="mobile-link py-2 border-b border-charcoal/5">Environment</a>
+                <a href="#person" class="mobile-link py-2 border-b border-charcoal/5">About</a>
+                <a href="#process" class="mobile-link py-2 border-b border-charcoal/5">Approach</a>
+                <a href="#support" class="mobile-link py-2 border-b border-charcoal/5">Support</a>
+                <a href="#contact" class="mobile-link py-2 border-b border-charcoal/5">Contact</a>
+                <div class="pt-4">
+                    <a href="#contact" class="mobile-link w-full text-center block px-5 py-3 text-xs tracking-widest uppercase text-limestone bg-pine">
+                        Start a Conversation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 00: HERO SPREAD (Cinematic Architectural Threshold Concept) -->
+    <section id="hero" class="min-h-screen pt-28 pb-16 px-6 lg:px-12 max-w-7xl mx-auto flex flex-col justify-between grid-line-b">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center my-auto py-8">
+            
+            <!-- Left Spread Column: Headline in Generous Negative Space -->
+            <div class="lg:col-span-6 space-y-8 pr-0 lg:pr-8">
+                <div class="inline-flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-sandstone font-mono font-medium">
+                    <span class="w-8 h-[1px] bg-sandstone inline-block"></span>
+                    <span>Chad McKnight, LCSW</span>
+                </div>
+
+                <h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[0.92] text-charcoal font-normal">
+                    THE SPACE <br/>
+                    <span class="italic font-normal">TO THINK.</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-charcoal/80 max-w-lg font-sans font-light leading-relaxed pt-2">
+                    A place to slow down, reflect, and begin to understand what comes next.
+                </p>
+
+                <div class="pt-4 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <a href="#contact" class="inline-flex items-center space-x-3 px-6 py-3.5 bg-pine text-limestone hover:bg-charcoal transition-all text-xs tracking-widest uppercase font-medium">
+                        <span>Start a Conversation</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <span class="text-xs text-charcoal/60 tracking-wider uppercase font-mono text-[11px]">Colorado Springs, CO</span>
+                </div>
+            </div>
+
+            <!-- Right Visual Column: Cinematic Threshold & Doorway Architectural Image -->
+            <div class="lg:col-span-6 relative">
+                <!-- Architectural Frame with Reference Threshold Image -->
+                <div class="relative editorial-img-container overflow-hidden bg-charcoal border border-charcoal/15 aspect-[4/5] shadow-md">
+                    <img src="https://raw.githubusercontent.com/CreativeTugsDotCom/m./refs/heads/main/fd6c9a89-0806-491e-986c-3303426f2419%20(1).png" 
+                         alt="Architectural threshold concept showing a silhouette moving toward light through an open doorway" 
+                         class="editorial-img w-full h-full object-cover filter contrast-[1.05] brightness-95 transition-all duration-1000">
+                    
+                    <!-- Subtle Glass-morphism Overlay Bar -->
+                    <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-transparent text-limestone flex justify-between items-end">
+                        <div class="space-y-1">
+                            <p class="text-[9px] tracking-[0.25em] font-mono uppercase text-sandstone">CONCEPTUAL THRESHOLD</p>
+                            <p class="text-xs tracking-widest uppercase font-serif font-light text-limestone/90">Moving toward clarity</p>
+                        </div>
+                        <span class="text-[10px] font-mono opacity-60 uppercase tracking-widest">FIG. 01 — TRANSITION</span>
+                    </div>
+                </div>
+
+                <!-- Structural Architectural Accent Lines -->
+                <div class="absolute -bottom-4 -left-4 w-12 h-[1px] bg-sandstone hidden sm:block"></div>
+                <div class="absolute -bottom-4 -left-4 h-12 w-[1px] bg-sandstone hidden sm:block"></div>
+            </div>
+        </div>
+
+        <!-- Hero Footer Bar -->
+        <div class="pt-8 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs tracking-wider text-charcoal/60 uppercase border-t border-charcoal/10">
+            <div>
+                <span class="block text-charcoal/40 text-[10px] font-mono">Location</span>
+                <span>Colorado Springs, CO</span>
+            </div>
+            <div>
+                <span class="block text-charcoal/40 text-[10px] font-mono">Practice Format</span>
+                <span>In-Person & Telehealth</span>
+            </div>
+            <div>
+                <span class="block text-charcoal/40 text-[10px] font-mono">Licensure</span>
+                <span>Licensed Clinical Social Worker</span>
+            </div>
+            <div class="text-right flex items-center justify-end space-x-2 text-pine">
+                <span class="font-medium">Scroll to Explore</span>
+                <i data-lucide="arrow-down" class="w-3.5 h-3.5 animate-bounce"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: A SAFE SPACE TO TALK (Directly below Hero) -->
+    <section id="space" class="py-24 px-6 lg:px-12 max-w-7xl mx-auto grid-line-b relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            
+            <!-- Left Side: Editorial Content -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-sandstone font-mono font-medium">
+                    <span class="w-6 h-[1px] bg-sandstone"></span>
+                    <span>01 / The Environment</span>
+                </div>
+
+                <h2 class="font-serif text-3xl sm:text-5xl text-charcoal font-normal leading-tight tracking-tight">
+                    A safe space to talk, <br class="hidden sm:inline"/>
+                    <span class="italic font-light">reflect, and recalibrate.</span>
+                </h2>
+
+                <div class="w-12 h-[1px] bg-charcoal/20 my-4"></div>
+
+                <p class="text-charcoal/80 text-base sm:text-lg font-sans font-light leading-relaxed">
+                    Therapy should feel like stepping into a neutral, quiet sanctuary designed for deep reflection. Away from the pressure to perform or explain yourself instantly, we cultivate a structured setting where honest conversation unfolds at a human pace.
+                </p>
+
+                <p class="text-charcoal/70 text-sm font-sans font-light leading-relaxed">
+                    In our Colorado Springs office—or through secure remote sessions—you will find an unvarnished space to process life transitions, relational complexities, and persistent internal friction with complete confidentiality.
+                </p>
+
+                <div class="pt-4">
+                    <a href="#person" class="inline-flex items-center space-x-2 text-xs uppercase tracking-widest text-pine hover:text-charcoal transition-colors font-medium border-b border-pine/40 pb-1">
+                        <span>Learn More About The Practice</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side: Prominent Editorial Therapy Image with Organic Background Accent -->
+            <div class="lg:col-span-6 relative">
+                <!-- Subtle Soft Organic Decorative Shape Behind Image -->
+                <div class="absolute -inset-4 sm:-inset-6 bg-warmgray/70 rounded-[2.5rem] -z-10 transform rotate-1 scale-98 transition-transform duration-700"></div>
+                <div class="absolute top-6 -right-4 w-32 h-32 bg-sandstone/10 rounded-full blur-2xl -z-10"></div>
+
+                <!-- Image Wrapper with Generous Rounded Corners & Editorial Crop -->
+                <div class="relative editorial-img-container overflow-hidden rounded-2xl border border-charcoal/10 bg-warmgray shadow-sm aspect-[4/3] sm:aspect-[14/10]">
+                    <img src="https://images.pexels.com/photos/9064718/pexels-photo-9064718.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" 
+                         alt="Man engaging in thoughtful dialogue during a therapy session" 
+                         class="editorial-img w-full h-full object-cover object-center filter contrast-[1.02] brightness-[0.98] transition-all duration-1000">
+                    
+                    <!-- Fine Caption Detail -->
+                    <div class="absolute bottom-0 left-0 right-0 px-6 py-4 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent text-limestone flex justify-between items-center text-[10px] font-mono tracking-widest uppercase">
+                        <span>CLINICAL DIALOGUE</span>
+                        <span class="opacity-70">CONFIDENTIAL SPACE</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 01: THE QUESTION (Interactive Entry Matrix) -->
+    <section id="question" class="py-24 px-6 lg:px-12 max-w-7xl mx-auto grid-line-b">
+        <div class="max-w-3xl mb-16">
+            <span class="text-xs tracking-widest uppercase text-sandstone font-medium block mb-3">02 / Entry Points</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-charcoal font-normal leading-tight">
+                What brings you here today?
+            </h2>
+            <p class="text-charcoal/70 text-sm sm:text-base mt-4 font-light">
+                People seek therapy for varied reasons. These entry points reflect common experiences without imposing labels or premature diagnoses. Select a line to explore context.
+            </p>
+        </div>
+
+        <!-- Interactive Editorial Sequence -->
+        <div class="space-y-4 max-w-4xl">
+            
+            <!-- Entry Item 1 -->
+            <div class="border-b border-charcoal/15 pb-4 group cursor-pointer tab-trigger" onclick="toggleTab('tab1')">
+                <div class="flex justify-between items-center py-2">
+                    <span class="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-pine transition-colors">
+                        "Something has changed, or feels like it isn't working as it used to."
+                    </span>
+                    <i data-lucide="plus" id="icon-tab1" class="w-5 h-5 text-charcoal/50 group-hover:text-pine transition-transform"></i>
+                </div>
+                <div id="tab1" class="tab-content pl-2 sm:pl-6 text-charcoal/80 text-sm sm:text-base leading-relaxed pt-2">
+                    <p class="border-l-2 border-sandstone pl-4 my-2">
+                        Transitions—whether personal, professional, or internal—often disrupt established patterns. Therapy provides a dedicated space to examine what shift occurred, acknowledge what was lost or altered, and develop clear grounded perspective on how to adapt.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Entry Item 2 -->
+            <div class="border-b border-charcoal/15 pb-4 group cursor-pointer tab-trigger" onclick="toggleTab('tab2')">
+                <div class="flex justify-between items-center py-2">
+                    <span class="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-pine transition-colors">
+                        "I am navigating persistent stress, anxiety, or emotional overwhelm."
+                    </span>
+                    <i data-lucide="plus" id="icon-tab2" class="w-5 h-5 text-charcoal/50 group-hover:text-pine transition-transform"></i>
+                </div>
+                <div id="tab2" class="tab-content pl-2 sm:pl-6 text-charcoal/80 text-sm sm:text-base leading-relaxed pt-2">
+                    <p class="border-l-2 border-sandstone pl-4 my-2">
+                        High expectations and modern demands can leave individuals operating in constant alertness. Therapy creates room to deconstruct sources of stress, understand physiological signals, and foster resilient coping mechanisms.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Entry Item 3 -->
+            <div class="border-b border-charcoal/15 pb-4 group cursor-pointer tab-trigger" onclick="toggleTab('tab3')">
+                <div class="flex justify-between items-center py-2">
+                    <span class="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-pine transition-colors">
+                        "I notice repeating patterns in my relationships or daily decisions."
+                    </span>
+                    <i data-lucide="plus" id="icon-tab3" class="w-5 h-5 text-charcoal/50 group-hover:text-pine transition-transform"></i>
+                </div>
+                <div id="tab3" class="tab-content pl-2 sm:pl-6 text-charcoal/80 text-sm sm:text-base leading-relaxed pt-2">
+                    <p class="border-l-2 border-sandstone pl-4 my-2">
+                        Recognizing familiar dynamics in work, family, or partnerships is often the first step toward change. Through structured dialogue, we unpack underlying assumptions and cultivate genuine freedom of choice.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Entry Item 4 -->
+            <div class="border-b border-charcoal/15 pb-4 group cursor-pointer tab-trigger" onclick="toggleTab('tab4')">
+                <div class="flex justify-between items-center py-2">
+                    <span class="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-pine transition-colors">
+                        "I need a confidential, objective sounding board to gain clarity."
+                    </span>
+                    <i data-lucide="plus" id="icon-tab4" class="w-5 h-5 text-charcoal/50 group-hover:text-pine transition-transform"></i>
+                </div>
+                <div id="tab4" class="tab-content pl-2 sm:pl-6 text-charcoal/80 text-sm sm:text-base leading-relaxed pt-2">
+                    <p class="border-l-2 border-sandstone pl-4 my-2">
+                        Speaking with friends or family carries existing roles and expectations. Therapy provides an unvarnished, professional space focused entirely on your self-understanding and constructive dialogue.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-12 text-right">
+            <a href="#process" class="inline-flex items-center space-x-2 text-xs uppercase tracking-widest text-pine hover:text-charcoal transition-colors font-medium">
+                <span>Explore the Therapeutic Process</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- SECTION 02: MEET CHAD (Architectural & Magazine Editorial Portrait Spread) -->
+    <section id="person" class="py-28 px-6 lg:px-12 max-w-7xl mx-auto grid-line-b relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-stretch">
+            
+            <!-- LEFT COLUMN: Large Vertical Editorial Portrait (~41.6% width) -->
+            <div class="lg:col-span-5 relative group">
+                <!-- Asymmetrical Underlay Accent Box -->
+                <div class="absolute -inset-4 bg-warmgray/80 -z-10 translate-x-3 translate-y-3 transition-transform duration-700 ease-out group-hover:translate-x-1.5 group-hover:translate-y-1.5"></div>
+                
+                <!-- Thin Architectural Corner Lines -->
+                <div class="absolute top-0 left-0 w-12 h-[1px] bg-sandstone"></div>
+                <div class="absolute top-0 left-0 h-12 w-[1px] bg-sandstone"></div>
+
+                <!-- Main Vertical Editorial Portrait Container -->
+                <div class="relative editorial-img-container overflow-hidden border border-charcoal/15 bg-charcoal/5 aspect-[3/4.2] shadow-sm">
+                    <img src="https://raw.githubusercontent.com/CreativeTugsDotCom/k/refs/heads/main/image.png" 
+                         alt="Chad McKnight, LCSW" 
+                         class="editorial-img w-full h-full object-cover object-center filter contrast-[1.03] transition-transform duration-1000 ease-out hover:scale-[1.03]">
+                    
+                    <!-- Architectural Glass Overlay Tag -->
+                    <div class="absolute bottom-0 left-0 right-0 p-5 bg-limestone/95 backdrop-blur-md border-t border-charcoal/10 flex justify-between items-baseline text-xs font-mono">
+                        <div>
+                            <span class="block text-[10px] uppercase tracking-widest text-sandstone font-sans">PORTRAIT 01</span>
+                            <span class="text-charcoal font-serif tracking-wide text-sm font-medium">Chad McKnight, LCSW</span>
+                        </div>
+                        <span class="text-[10px] text-charcoal/50 uppercase tracking-widest">CO SPRINGS</span>
+                    </div>
+                </div>
+
+                <!-- Sub-caption Metadata -->
+                <div class="mt-4 pt-3 flex justify-between items-center text-[10px] font-mono tracking-widest text-charcoal/60 border-t border-charcoal/10">
+                    <span>FIG. 02 — PSYCHOTHERAPIST</span>
+                    <span>COLORADO, USA</span>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Editorial Typography & Narrative -->
+            <div class="lg:col-span-7 flex flex-col justify-between space-y-8 pl-0 lg:pl-4">
+                <div class="space-y-6">
+                    <!-- Small Uppercase Monospaced Section Label -->
+                    <div class="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-sandstone font-mono">
+                        <span class="w-6 h-[1px] bg-sandstone"></span>
+                        <span>03 / The Person Across the Room</span>
+                    </div>
+                    
+                    <!-- Large Editorial Serif Heading -->
+                    <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-charcoal font-normal leading-[1.05] tracking-tight">
+                        Thoughtful dialogue, <br class="hidden sm:inline"/>
+                        <span class="italic font-light">grounded perspective,</span> <br/>
+                        objective clinical care.
+                    </h2>
+
+                    <div class="w-16 h-[1px] bg-charcoal/20 my-6"></div>
+
+                    <!-- Modern Sans-Serif Body Text -->
+                    <div class="space-y-5 text-charcoal/80 text-base sm:text-lg font-light leading-relaxed">
+                        <p>
+                            As a Licensed Clinical Social Worker based in Colorado Springs, my role is to provide a calm, highly confidential, and collaborative environment where individuals can examine life challenges with clarity and intent.
+                        </p>
+                        <p>
+                            Rather than offering rigid prescriptions or superficial solutions, therapy is structured around authentic engagement. We work together to understand emotional responses, unearth habitual patterns, and build intentional, sustainable ways forward.
+                        </p>
+                        <p>
+                            My practice serves adults seeking grounded support through life transitions, relational stressors, personal overwhelm, and deep self-inquiry.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Structured Editorial Credentials Grid -->
+                <div class="pt-8 border-t border-charcoal/15 grid grid-cols-2 sm:grid-cols-3 gap-6">
+                    <div class="border-l border-sandstone pl-3">
+                        <span class="block text-charcoal/40 uppercase tracking-widest text-[9px] font-mono">Licensure</span>
+                        <span class="font-serif text-sm font-medium text-charcoal mt-0.5 block">LCSW (Colorado)</span>
+                    </div>
+                    <div class="border-l border-sandstone pl-3">
+                        <span class="block text-charcoal/40 uppercase tracking-widest text-[9px] font-mono">Clinical Focus</span>
+                        <span class="font-serif text-sm font-medium text-charcoal mt-0.5 block">Adult Psychotherapy</span>
+                    </div>
+                    <div class="border-l border-sandstone pl-3">
+                        <span class="block text-charcoal/40 uppercase tracking-widest text-[9px] font-mono">Modality</span>
+                        <span class="font-serif text-sm font-medium text-charcoal mt-0.5 block">In-Person & Telehealth</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 03: THERAPY AS A PROCESS (Interactive Horizontal Timeline) -->
+    <section id="process" class="py-24 px-6 lg:px-12 max-w-7xl mx-auto grid-line-b">
+        <div class="max-w-3xl mb-16">
+            <span class="text-xs tracking-widest uppercase text-sandstone font-medium block mb-3">04 / The Process</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-charcoal font-normal leading-tight">
+                There is no single way in.
+            </h2>
+            <p class="text-charcoal/70 text-sm sm:text-base mt-4 font-light">
+                Therapy unfolds as an iterative dynamic progression rather than a formulaic sequence.
+            </p>
+        </div>
+
+        <!-- 4-Stage Architectural Sequence Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <!-- Stage 01 -->
+            <div class="bg-warmgray/60 border border-charcoal/10 flex flex-col justify-between hover:border-pine transition-colors overflow-hidden">
+                <div class="editorial-img-container aspect-[16/10] overflow-hidden bg-charcoal/10 border-b border-charcoal/10">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" 
+                         alt="Quiet warm doorway welcoming arrival into a calm space" 
+                         class="editorial-img w-full h-full object-cover filter contrast-[1.03]">
+                </div>
+                <div class="p-8 pb-4">
+                    <span class="font-serif text-4xl text-sandstone font-light block mb-6">01</span>
+                    <h3 class="font-serif text-xl text-charcoal font-medium mb-3">Arrive</h3>
+                    <p class="text-xs text-charcoal/75 leading-relaxed font-light">
+                        Beginning the initial conversation. Setting expectations, establishing privacy, and articulating what brought you into the clinical space without pressure to have everything pre-formulated.
+                    </p>
+                </div>
+                <div class="p-8 pt-4 border-t border-charcoal/10 text-[10px] tracking-widest uppercase text-charcoal/50 mt-4">
+                    Phase 1 — Orientation
+                </div>
+            </div>
+
+            <!-- Stage 02 -->
+            <div class="bg-warmgray/60 border border-charcoal/10 flex flex-col justify-between hover:border-pine transition-colors overflow-hidden">
+                <div class="editorial-img-container aspect-[16/10] overflow-hidden bg-charcoal/10 border-b border-charcoal/10">
+                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" 
+                         alt="Thoughtful reflection and noticing inner state" 
+                         class="editorial-img w-full h-full object-cover filter contrast-[1.03]">
+                </div>
+                <div class="p-8 pb-4">
+                    <span class="font-serif text-4xl text-sandstone font-light block mb-6">02</span>
+                    <h3 class="font-serif text-xl text-charcoal font-medium mb-3">Notice</h3>
+                    <p class="text-xs text-charcoal/75 leading-relaxed font-light">
+                        Slowing down to observe what is taking place. Identifying stress responses, underlying thoughts, emotional triggers, and somatic feedback without immediate judgment.
+                    </p>
+                </div>
+                <div class="p-8 pt-4 border-t border-charcoal/10 text-[10px] tracking-widest uppercase text-charcoal/50 mt-4">
+                    Phase 2 — Awareness
+                </div>
+            </div>
+
+            <!-- Stage 03 -->
+            <div class="bg-warmgray/60 border border-charcoal/10 flex flex-col justify-between hover:border-pine transition-colors overflow-hidden">
+                <div class="editorial-img-container aspect-[16/10] overflow-hidden bg-charcoal/10 border-b border-charcoal/10">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" 
+                         alt="Deep intellectual exploration and examination of patterns" 
+                         class="editorial-img w-full h-full object-cover filter contrast-[1.03]">
+                </div>
+                <div class="p-8 pb-4">
+                    <span class="font-serif text-4xl text-sandstone font-light block mb-6">03</span>
+                    <h3 class="font-serif text-xl text-charcoal font-medium mb-3">Explore</h3>
+                    <p class="text-xs text-charcoal/75 leading-relaxed font-light">
+                        Examining long-standing behavioral patterns, relational structures, and life history to understand how current responses were shaped over time.
+                    </p>
+                </div>
+                <div class="p-8 pt-4 border-t border-charcoal/10 text-[10px] tracking-widest uppercase text-charcoal/50 mt-4">
+                    Phase 3 — Insight
+                </div>
+            </div>
+
+            <!-- Stage 04 -->
+            <div class="bg-warmgray/60 border border-charcoal/10 flex flex-col justify-between hover:border-pine transition-colors overflow-hidden">
+                <div class="editorial-img-container aspect-[16/10] overflow-hidden bg-charcoal/10 border-b border-charcoal/10">
+                    <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80" 
+                         alt="Moving forward on a path with clear horizon and direction" 
+                         class="editorial-img w-full h-full object-cover filter contrast-[1.03]">
+                </div>
+                <div class="p-8 pb-4">
+                    <span class="font-serif text-4xl text-sandstone font-light block mb-6">04</span>
+                    <h3 class="font-serif text-xl text-charcoal font-medium mb-3">Move Forward</h3>
+                    <p class="text-xs text-charcoal/75 leading-relaxed font-light">
+                        Translating insight into deliberate action. Testing new boundary structures, communication modes, and healthier internal narratives in daily life.
+                    </p>
+                </div>
+                <div class="p-8 pt-4 border-t border-charcoal/10 text-[10px] tracking-widest uppercase text-charcoal/50 mt-4">
+                    Phase 4 — Integration
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 04: AREAS OF SUPPORT (Editorial Index) -->
+    <section id="support" class="py-24 px-6 lg:px-12 max-w-7xl mx-auto grid-line-b">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+            <div>
+                <span class="text-xs tracking-widest uppercase text-sandstone font-medium block mb-3">05 / Focus Areas</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-charcoal font-normal">
+                    Areas of Clinical Support
+                </h2>
+            </div>
+            <p class="text-xs uppercase tracking-widest text-charcoal/60 mt-4 md:mt-0 font-mono">
+                Individual Clinical Services
+            </p>
+        </div>
+
+        <!-- Editorial Index Accordion / Hover Items -->
+        <div class="divide-y divide-charcoal/15 border-t border-b border-charcoal/15">
+            
+            <!-- Index Item 1 -->
+            <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center group cursor-default">
+                <div class="md:col-span-2 font-mono text-xs text-sandstone">01 — TRANSITIONS</div>
+                <div class="md:col-span-5 font-serif text-2xl sm:text-3xl text-charcoal group-hover:text-pine transition-colors">
+                    Life Transitions & Career Shifts
+                </div>
+                <div class="md:col-span-5 text-sm text-charcoal/70 font-light leading-relaxed">
+                    Navigating major life changes, professional shifts, identity evolution, or personal realignments that demand fresh perspective and coping tools.
+                </div>
+            </div>
+
+            <!-- Index Item 2 -->
+            <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center group cursor-default">
+                <div class="md:col-span-2 font-mono text-xs text-sandstone">02 — DYNAMICS</div>
+                <div class="md:col-span-5 font-serif text-2xl sm:text-3xl text-charcoal group-hover:text-pine transition-colors">
+                    Relational Stress & Communication
+                </div>
+                <div class="md:col-span-5 text-sm text-charcoal/70 font-light leading-relaxed">
+                    Understanding recurring patterns in personal or professional relationships, defining boundaries, and addressing communication breakdown.
+                </div>
+            </div>
+
+            <!-- Index Item 3 -->
+            <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center group cursor-default">
+                <div class="md:col-span-2 font-mono text-xs text-sandstone">03 — REGULATION</div>
+                <div class="md:col-span-5 font-serif text-2xl sm:text-3xl text-charcoal group-hover:text-pine transition-colors">
+                    Anxiety, Stress & Overwhelm
+                </div>
+                <div class="md:col-span-5 text-sm text-charcoal/70 font-light leading-relaxed">
+                    Developing tools to manage persistent worry, burnout, high-pressure environments, and cognitive overload.
+                </div>
+            </div>
+
+            <!-- Index Item 4 -->
+            <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center group cursor-default">
+                <div class="md:col-span-2 font-mono text-xs text-sandstone">04 — IDENTITY</div>
+                <div class="md:col-span-5 font-serif text-2xl sm:text-3xl text-charcoal group-hover:text-pine transition-colors">
+                    Personal Growth & Self-Inquiry
+                </div>
+                <div class="md:col-span-5 text-sm text-charcoal/70 font-light leading-relaxed">
+                    Exploring personal values, improving self-awareness, and developing a deeply coherent sense of direction and purpose.
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 05: COLORADO / PLACE (Visual Perspective Section) -->
+    <section class="relative py-32 px-6 lg:px-12 bg-charcoal text-limestone overflow-hidden">
+        
+        <!-- Background Subtle Landscape Texture -->
+        <div class="absolute inset-0 opacity-20 bg-cover bg-center grayscale mix-blend-luminosity" 
+             style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=80');">
+        </div>
+
+        <div class="relative max-w-5xl mx-auto text-center space-y-8 my-12">
+            <span class="text-xs tracking-[0.3em] uppercase text-sandstone font-mono">Colorado Atmosphere & Insight</span>
+            
+            <h2 class="font-serif text-3xl sm:text-6xl font-normal leading-tight tracking-tight text-limestone">
+                "Sometimes perspective begins with creating a little space."
+            </h2>
+
+            <p class="text-limestone/70 text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
+                Set against the quiet backdrop of Colorado Springs, the practice provides an intentional physical and mental refuge away from everyday demands.
+            </p>
+
+            <div class="pt-6">
+                <span class="inline-block text-[10px] tracking-widest uppercase border border-limestone/20 px-4 py-2 text-limestone/60">
+                    Colorado Springs, Colorado
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 06: WHY THIS PRACTICE (Practice Principles) -->
+    <section class="py-24 px-6 lg:px-12 max-w-7xl mx-auto grid-line-b">
+        <div class="max-w-3xl mb-16">
+            <span class="text-xs tracking-widest uppercase text-sandstone font-medium block mb-3">06 / Practice Foundations</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-charcoal font-normal">
+                Why make the call?
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            
+            <!-- Principle 1 -->
+            <div class="space-y-4">
+                <span class="text-xs font-mono text-sandstone uppercase block">Principle 01</span>
+                <h3 class="font-serif text-2xl text-charcoal">A Place Without Performance</h3>
+                <p class="text-xs sm:text-sm text-charcoal/70 font-light leading-relaxed">
+                    You do not need to arrive with articulate summaries or answers prepared. You are invited to speak rawly, hesitate, and figure things out progressively.
+                </p>
+            </div>
+
+            <!-- Principle 2 -->
+            <div class="space-y-4">
+                <span class="text-xs font-mono text-sandstone uppercase block">Principle 02</span>
+                <h3 class="font-serif text-2xl text-charcoal">Space to Be Honest</h3>
+                <p class="text-xs sm:text-sm text-charcoal/70 font-light leading-relaxed">
+                    Clinical confidentiality and a neutral, non-judgmental environment allow complex, uncomfortable, or previously unsaid thoughts to be safely voiced.
+                </p>
+            </div>
+
+            <!-- Principle 3 -->
+            <div class="space-y-4">
+                <span class="text-xs font-mono text-sandstone uppercase block">Principle 03</span>
+                <h3 class="font-serif text-2xl text-charcoal">A Dialogue, Not a Formula</h3>
+                <p class="text-xs sm:text-sm text-charcoal/70 font-light leading-relaxed">
+                    Therapy is tailored specifically to who you are as an individual. We avoid standardized checklists in favor of active, attentive engagement.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 07: EXPECTATIONS / CLIENT EXPERIENCE -->
+    <section class="py-20 px-6 lg:px-12 max-w-7xl mx-auto grid-line-b bg-warmgray/40">
+        <div class="max-w-4xl mx-auto space-y-8">
+            <span class="text-xs tracking-widest uppercase text-sandstone font-medium block">07 / What to Expect</span>
+            
+            <blockquote class="font-serif text-2xl sm:text-4xl text-charcoal font-normal leading-snug italic">
+                "Clients can expect an empathetic, structured clinical setting focused on self-determination, thoughtful dialogue, and practical emotional tools."
+            </blockquote>
+
+            <div class="flex items-center space-x-4 border-t border-charcoal/15 pt-6 text-xs">
+                <div>
+                    <span class="font-medium text-charcoal block">Individualized Psychotherapy</span>
+                    <span class="text-charcoal/60 text-[10px] uppercase tracking-wider">Professional Practice Commitment</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 08 & CONTACT: THE DECISION & CONTACT INTERFACE -->
+    <section id="contact" class="py-28 px-6 lg:px-12 bg-charcoal text-limestone">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16">
+            
+            <!-- Emotional Climax Text -->
+            <div class="lg:col-span-6 space-y-8 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs tracking-widest uppercase text-sandstone font-mono block mb-6">08 / The Next Step</span>
+                    
+                    <h2 class="font-serif text-4xl sm:text-6xl text-limestone font-normal leading-tight">
+                        You don't have to have it figured out.
+                    </h2>
+
+                    <p class="text-limestone/75 text-base sm:text-lg font-light leading-relaxed mt-6">
+                        You only need to decide whether you are ready to start the conversation. Reach out to schedule an initial consultation or ask any questions about the practice.
+                    </p>
+                </div>
+
+                <!-- Practice Details Card -->
+                <div class="space-y-4 pt-12 border-t border-limestone/15 text-xs text-limestone/70 font-light">
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-sandstone mt-0.5"></i>
+                        <div>
+                            <strong class="text-limestone font-medium block">Practice Location</strong>
+                            Colorado Springs, Colorado
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-sandstone mt-0.5"></i>
+                        <div>
+                            <strong class="text-limestone font-medium block">Licensure</strong>
+                            Chad McKnight, LCSW (Colorado)
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="clock" class="w-4 h-4 text-sandstone mt-0.5"></i>
+                        <div>
+                            <strong class="text-limestone font-medium block">Format</strong>
+                            In-Person Appointments & Secure Telehealth
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Editorial Contact Interface -->
+            <div class="lg:col-span-6 bg-darkaccent p-8 sm:p-12 border border-limestone/10">
+                <h3 class="font-serif text-2xl text-limestone mb-2">Let's Begin</h3>
+                <p class="text-xs text-limestone/60 font-light mb-8">
+                    Send a direct message below. Your inquiry is confidential.
+                </p>
+
+                <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-[10px] uppercase tracking-widest text-limestone/70 mb-2">Your Name</label>
+                        <input type="text" id="name" required class="w-full bg-charcoal border border-limestone/20 px-4 py-3 text-sm text-limestone focus:outline-none focus:border-sandstone transition-colors" placeholder="Full name">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="email" class="block text-[10px] uppercase tracking-widest text-limestone/70 mb-2">Email Address</label>
+                            <input type="email" id="email" required class="w-full bg-charcoal border border-limestone/20 px-4 py-3 text-sm text-limestone focus:outline-none focus:border-sandstone transition-colors" placeholder="name@example.com">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-[10px] uppercase tracking-widest text-limestone/70 mb-2">Phone Number</label>
+                            <input type="tel" id="phone" class="w-full bg-charcoal border border-limestone/20 px-4 py-3 text-sm text-limestone focus:outline-none focus:border-sandstone transition-colors" placeholder="(719) 000-0000">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-[10px] uppercase tracking-widest text-limestone/70 mb-2">How can therapy help right now?</label>
+                        <textarea id="message" rows="4" required class="w-full bg-charcoal border border-limestone/20 px-4 py-3 text-sm text-limestone focus:outline-none focus:border-sandstone transition-colors" placeholder="Briefly share what brings you to reach out..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-sandstone text-limestone text-xs uppercase tracking-widest hover:bg-pine transition-colors font-medium flex items-center justify-center space-x-2">
+                        <span>Send Confidential Message</span>
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                    </button>
+
+                    <div id="formSuccess" class="hidden p-4 bg-pine/30 border border-pine text-limestone text-xs text-center">
+                        Thank you for reaching out. Your message has been sent cleanly.
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-charcoal border-t border-limestone/10 py-12 px-6 lg:px-12 text-limestone/50 text-xs">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div class="flex items-center space-x-4">
+                <img src="https://raw.githubusercontent.com/CreativeTugsDotCom/k/refs/heads/main/image.png" 
+                     alt="Chad McKnight, LCSW Logo Mark" 
+                     class="h-9 w-auto max-h-9 object-contain filter brightness-95 opacity-90">
+                <div class="border-l border-limestone/20 pl-4 py-0.5">
+                    <span class="font-serif text-sm text-limestone block">CHAD MCKNIGHT, LCSW</span>
+                    <span class="text-[10px] uppercase tracking-widest text-limestone/40">Psychotherapist &bull; Colorado Springs, CO</span>
+                </div>
+            </div>
+
+            <div class="text-[11px] text-limestone/40 space-x-4">
+                <span>&copy; <span id="year">2026</span> Chad McKnight, LCSW. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Update Copyright Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Interactive Accordion/Tabs for Entry Matrix
+        function toggleTab(tabId) {
+            const content = document.getElementById(tabId);
+            const icon = document.getElementById('icon-' + tabId);
+            const isOpen = content.classList.contains('active');
+
+            // Close all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('[id^="icon-tab"]').forEach(ic => {
+                ic.style.transform = 'rotate(0deg)';
+            });
+
+            // If not open, open it
+            if (!isOpen) {
+                content.classList.add('active');
+                if (icon) icon.style.transform = 'rotate(45deg)';
+            }
+        }
+
+        // Form Submit Handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const successMsg = document.getElementById('formSuccess');
+            successMsg.classList.remove('hidden');
+            document.getElementById('contactForm').reset();
+        }
+
+        // Reading Line Progress & Section Indicator Update
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            
+            const progressLine = document.getElementById('progressLine');
+            if (progressLine) {
+                progressLine.style.height = scrolled + '%';
+            }
+
+            // Section scroll detection for indicator label
+            const indicator = document.getElementById('sectionIndicator');
+            const sections = [
+                { id: 'hero', name: '01 / EXPLORE' },
+                { id: 'space', name: '02 / ENVIRONMENT' },
+                { id: 'question', name: '03 / REFLECTIONS' },
+                { id: 'person', name: '04 / PRACTICE' },
+                { id: 'process', name: '05 / PROCESS' },
+                { id: 'support', name: '06 / FOCUS' },
+                { id: 'contact', name: '07 / BEGIN' }
+            ];
+
+            let current = '01 / EXPLORE';
+            sections.forEach(sec => {
+                const el = document.getElementById(sec.id);
+                if (el) {
+                    const top = el.offsetTop - 200;
+                    if (winScroll >= top) {
+                        current = sec.name;
+                    }
+                }
+            });
+
+            if (indicator) {
+                indicator.textContent = current;
+            }
+        });
+    </script>
+</body>
+</html>
